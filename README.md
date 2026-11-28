@@ -1,4 +1,4 @@
-# Voice Career Agent
+# Viva
 
 A voice assistant that speaks about Arjun, a backend developer, to recruiters and engineers. A visitor talks to it in the browser. It answers out loud from a verified knowledge base, shows project and link cards on screen, and can book a 30-minute meeting on Arjun's Google Calendar.
 
