@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from backend.config import VAD_INTERVIEW_SILENCE_MS, VAD_SILENCE_MS
-from backend.pipeline.vad import FRAME_BYTES, SpeechGate, frames_for
+from backend.pipeline.vad import FRAME_BYTES, SileroVad, SpeechGate, frames_for
 
 
 def run(gate: SpeechGate, probs: list[float]) -> list[tuple[str, int]]:
@@ -47,3 +47,15 @@ def test_interview_silence_waits_longer_before_ending():
     gate = SpeechGate(silence_ms=VAD_INTERVIEW_SILENCE_MS)
     assert ("end", 0) not in run(gate, [0.9] * 8 + [0.1] * frames_for(VAD_SILENCE_MS))
     assert run(gate, [0.1] * frames_for(VAD_INTERVIEW_SILENCE_MS))[-1] == ("end", 0)
+
+
+def test_silero_onnx_vad_runs_without_torch_and_buffers_partial_frames():
+    import sys
+
+    vad = SileroVad(SpeechGate())
+    half = FRAME_BYTES // 2
+    assert vad.feed(bytes(half)) == []
+    assert len(vad._rest) == half
+    assert vad.feed(bytes(half + FRAME_BYTES)) == []
+    assert vad._rest == b""
+    assert "torch" not in sys.modules

@@ -19,14 +19,33 @@ from __future__ import annotations
 import math
 from collections import deque
 from dataclasses import dataclass
-from typing import Literal
+from pathlib import Path
+from typing import Any, Literal
+
+import numpy as np
 
 from backend.config import VAD_MIN_SPEECH_MS, VAD_PREROLL_MS, VAD_SILENCE_MS, VAD_THRESHOLD
 
 SAMPLE_RATE = 16000
 FRAME_SAMPLES = 512  # the frame size Silero takes at 16 kHz
+CONTEXT_SAMPLES = 64
 FRAME_BYTES = FRAME_SAMPLES * 2  # int16 PCM
 FRAME_MS = FRAME_SAMPLES * 1000 / SAMPLE_RATE
+_ONNX_PATH = Path(__file__).with_name("silero_vad.onnx")
+_session: Any = None
+
+
+def _get_session():
+    global _session
+    if _session is None:
+        import onnxruntime as ort
+
+        opts = ort.SessionOptions()
+        opts.inter_op_num_threads = 1
+        opts.intra_op_num_threads = 1
+        providers = ["CPUExecutionProvider"] if "CPUExecutionProvider" in ort.get_available_providers() else None
+        _session = ort.InferenceSession(str(_ONNX_PATH), providers=providers, sess_options=opts)
+    return _session
 
 
 def frames_for(ms: float) -> int:
@@ -82,14 +101,14 @@ class SpeechGate:
 
 
 class SileroVad:
-    """The Silero model for one connection (it keeps state between frames, so it is never shared)."""
+    """Per-connection Silero VAD state over a shared ONNX session."""
 
     def __init__(self, gate: SpeechGate) -> None:
-        # Imported here, not at the top: torch is slow to import and tests never run the model.
-        from silero_vad import load_silero_vad
-
         self.gate = gate
-        self._model = load_silero_vad()
+        self._session = _get_session()
+        self._state = np.zeros((2, 1, 128), dtype=np.float32)
+        self._context = np.zeros((1, CONTEXT_SAMPLES), dtype=np.float32)
+        self._sr = np.array(SAMPLE_RATE, dtype=np.int64)
         self._rest = b""  # bytes left over when a chunk is not a whole number of frames
 
     def feed(self, pcm: bytes) -> list[GateEvent]:
@@ -108,8 +127,8 @@ class SileroVad:
         return events
 
     def _speech_prob(self, frame: bytes) -> float:
-        import torch
-
-        samples = torch.frombuffer(bytearray(frame), dtype=torch.int16).float() / 32768
-        with torch.no_grad():  # inference only, as Silero's VADIterator runs it
-            return float(self._model(samples, SAMPLE_RATE).item())
+        samples = (np.frombuffer(frame, dtype=np.int16).astype(np.float32) / 32768.0).reshape(1, FRAME_SAMPLES)
+        x = np.concatenate([self._context, samples], axis=1)
+        out, self._state = self._session.run(None, {"input": x, "state": self._state, "sr": self._sr})
+        self._context = x[:, -CONTEXT_SAMPLES:]
+        return float(out[0, 0])
