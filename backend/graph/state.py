@@ -1,10 +1,10 @@
-"""state.py: the per-session graph state (design doc section 4.1, S7 + S9 subset).
+"""state.py: the per-session graph state.
 
 Persisted per session by the checkpointer (thread_id = session_id):
-    messages, topic, visitor_timezone
-Reset at the start of every turn by ingest_turn:
+    messages, topic, visitor_timezone, offered_slots
+Reset at the start of every turn by ingest_node:
     retrieved, retrieval_status, final_text, errors, stage_ms,
-    tool_steps, tool_calls, pending_tool_calls, cards, interrupted_reply
+    tool_steps, tool_calls, pending_tool_calls, cards, interrupted_reply, booking_execute
 
 Only messages has a reducer: LangGraph's built-in add_messages. It appends
 HumanMessage / AIMessage objects, gives each an id, and removes a message when a
@@ -21,7 +21,7 @@ from langgraph.graph.message import add_messages
 
 class TurnState(TypedDict, total = False):
     query: str
-    interrupted_reply: str         # input: heard part of the previous answer after a barge-in (S12)
+    interrupted_reply: str         # input: heard part of the previous answer after a barge-in
     messages: Annotated[list[AnyMessage], add_messages]
     topic: str | None
     visitor_timezone: str          # input: IANA name from the browser; persisted, so later turns and booking can use it
@@ -36,4 +36,4 @@ class TurnState(TypedDict, total = False):
     cards: list[dict]
     offered_slots: list[dict]      # [{slot_id, label}] from the last checkAvailability; kept across turns
     ui_action: dict | None         # input: a click on a booking card, {action, payload}; the gate clears it
-    booking_execute: dict | None   # {booking_id, kind: create | delete} when a click asked for a calendar call (S15 runs it)
+    booking_execute: dict | None   # {booking_id, kind: create | delete} when a click asked for a calendar call

@@ -1,4 +1,4 @@
-"""startBooking: the visitor picked a slot; start a booking that waits for their details (S14).
+"""startBooking: the visitor picked a slot; start a booking that waits for their details.
 
 The model may start a booking but never confirm it. This writes one pending row and nothing
 else: no calendar event, no reservation. The chosen slot is re-checked against fresh free/busy.

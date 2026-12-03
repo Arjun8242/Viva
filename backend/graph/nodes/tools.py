@@ -15,7 +15,7 @@ import time
 
 from langgraph.config import get_config, get_stream_writer
 
-MAX_TOOL_STEPS = 4  # tool calls per turn
+MAX_TOOL_STEPS = 4
 
 
 def create_tools_node(registry):

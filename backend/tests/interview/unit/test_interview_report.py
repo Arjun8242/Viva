@@ -1,4 +1,4 @@
-"""The end-of-interview report (v2 design, "Report and grading"): what the evaluator model is sent, how its
+"""The end-of-interview report: what the evaluator model is sent, how its
 JSON is checked, and how code builds bands, covered and missed points, gap flags and mis-heard terms from
 its own records. A scripted evaluator, no network. Judging quality needs the real model: that is an eval."""
 

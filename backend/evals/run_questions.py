@@ -3,7 +3,7 @@
     python -m backend.evals.run_questions --suite routing|unanswerable|grounded [--runs 3] [--only <case id>]
 
 routing.yaml checks the tool and its arguments, unanswerable.yaml that the agent refuses or keeps a
-boundary, grounded.yaml that the reply states the fact. Each case runs --runs times (design doc section 9:
+boundary, grounded.yaml that the reply states the fact. Each case runs --runs times (default:
 3 for LLM cases), each run in a fresh session, through run_turn: the same call /internal/turn makes.
 Booking tools are there too, on a fake calendar and a throwaway table, so the model sees the tools it has
 live and a run never sends a real invite. Checks are code only. Reports pass counts per category and

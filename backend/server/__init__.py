@@ -1,4 +1,3 @@
-"""Server package."""
 from .connection import handle_connection
 from .main import app, health_check
 from .protocol import create_send

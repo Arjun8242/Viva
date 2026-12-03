@@ -1,4 +1,4 @@
-"""TurnTaker: when a speaker's turn is complete (scenarios T1-T13).
+"""TurnTaker: when a speaker's turn is complete.
 
 Time is a FakeClock the test moves by hand, so every boundary is exact ("not at 299 ms, yes at 300 ms")
 and nothing depends on how fast the machine is. No asyncio, no sleeps.
@@ -508,6 +508,7 @@ def test_noise_after_a_finished_turn_commits_nothing_and_nudges_nobody():
     s.clock.advance(5000)
     s.taker.on_speech_start()
     s.taker.on_speech_end()  # noise: no final follows, and no turn is open
+    assert s.taker.state == "idle"
     s.clock.advance(60_000)
     assert s.commits == ["It uses Postgres."] and s.nudges == []
 

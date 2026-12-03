@@ -1,8 +1,7 @@
 """voice_turn.py: one spoken turn = run the agent graph, stream its output to the browser and TTS.
 
-Replaces answer_turn (retrieve -> stream_answer -> TTS). Retrieval, the model, the tool loop
-and the conversation history now live in the graph (backend/graph); this file only turns the
-graph's stream events into WebSocket messages and speech:
+Retrieval, the model, the tool loop and the conversation history live in the graph (backend/graph);
+this file turns the graph's stream events into WebSocket messages and speech:
 
     token      -> assistant_text message, and the sentence splitter feeds TTS
     card       -> ui_card message (the tools node emits it as soon as the tools finish)
@@ -55,7 +54,6 @@ async def speak_sentence(
     """TTS one sentence in the given voice ("" = the default). Always fires tts_end in finally.
     A fixed interviewer line plays from its recording when there is one (pipeline/fixed_audio.py)."""
 
-    # adds sentenceId to the front of every MP3 chunk, so the browser can tell which sentence it belongs to who 
     # Binary frame: 4-byte sentence-ID prefix + MP3 chunk
     id_buf = struct.pack("<I", sentence_id)
 
@@ -213,7 +211,6 @@ async def voice_turn(
 
     except Exception as err:  # noqa: BLE001 - any failure in a turn ends in the spoken error reply
         print(f"[voiceTurn] {err}")
-        # If nothing was spoken yet, say the error reply
         if first_audio["sent_ms"] is None and not first_token:
             try:
                 async with asyncio.TaskGroup() as tg:

@@ -1,8 +1,4 @@
-"""
-sentence.py — split a streaming text buffer into complete sentences.
-
-Corresponds to src/pipeline/sentence.ts.
-"""
+"""sentence.py — split a streaming text buffer into complete sentences."""
 
 import re
 
@@ -18,6 +14,6 @@ def extract_next_sentence(buffer: str) -> dict | None:
         return None
     return {
         "sentence": buffer[: match.end()].strip(),
-        "remaining": buffer[match.end() :].lstrip(), #removes the leading whitespace from remaining text
+        "remaining": buffer[match.end() :].lstrip(),
     }
 

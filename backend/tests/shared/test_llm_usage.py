@@ -1,4 +1,4 @@
-"""Token usage (B9): Groq's reported counts travel from the stream to the turn log and /internal/turn,
+"""Token usage: Groq's reported counts travel from the stream to the turn log and /internal/turn,
 and are never spoken or mistaken for a tool call."""
 
 from __future__ import annotations

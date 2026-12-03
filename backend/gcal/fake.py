@@ -1,4 +1,4 @@
-"""fake.py: in-memory calendar for tests (S13).
+"""fake.py: in-memory calendar for tests.
 
 fail_next makes the next call to a method raise CalendarError. With after_effect=True the
 call runs first, so the caller sees a timeout for an event that really was created.

@@ -1,4 +1,4 @@
-"""The interviewer's control tag: parsed into a decision, and never passed on to TTS (plan T22)."""
+"""The interviewer's control tag: parsed into a decision, and never passed on to TTS."""
 
 from __future__ import annotations
 

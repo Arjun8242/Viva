@@ -1,4 +1,4 @@
-"""S6: run the smoke set against the retriever.
+"""Run the smoke set against the retriever.
 
     python -m backend.evals.run_smoke [--k 4] [--index data/kb_index.json] [--file backend/evals/smoke.yaml]
 
@@ -19,94 +19,22 @@ import json
 import sys
 from pathlib import Path
 
-import yaml
+from backend.evals.retrieval_cases import (
+    ANSWERABLE,
+    check_labels,
+    check_questions,
+    find_hit,
+    load_questions,
+)
 
-TYPES = {"direct", "followup", "boundary", "unanswerable", "exploratory"}
-ANSWERABLE = {"direct", "followup", "boundary"}
 SWEEP = [round(0.30 + 0.05 * i, 2) for i in range(11)]  # 0.30 .. 0.80
 DEFAULT_FILE = Path(__file__).resolve().parent / "smoke.yaml"
 DEFAULT_INDEX = Path(__file__).resolve().parents[2] / "data" / "kb_index.json"
 
 
 # ---------------------------------------------------------------------------
-# Loading and checking the question file (no model needed)
-# ---------------------------------------------------------------------------
-
-
-def load_questions(path: Path) -> list[dict]:
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if not isinstance(data, list):
-        raise TypeError(f"{path}: top level must be a list of questions")
-    return data
-
-
-def check_questions(questions: list[dict]) -> list[str]:
-    errors, seen = [], set()
-    for i, q in enumerate(questions):
-        label = f"question {i} ({q.get('id', '?')})"
-        if not q.get("id"):
-            errors.append(f"{label}: missing id")
-        elif q["id"] in seen:
-            errors.append(f"{label}: duplicate id")
-        seen.add(q.get("id"))
-        if not str(q.get("query", "")).strip():
-            errors.append(f"{label}: missing query")
-        if q.get("type") not in TYPES:
-            errors.append(f"{label}: type must be one of {sorted(TYPES)}")
-            continue
-        expect = q.get("expect") or []
-        if q["type"] in ANSWERABLE and not expect:
-            errors.append(f"{label}: needs a non-empty 'expect' list")
-        if q["type"] not in ANSWERABLE and expect:
-            errors.append(f"{label}: type '{q['type']}' must not have 'expect'")
-        for e in expect:
-            if not e.get("source") or not e.get("heading"):
-                errors.append(f"{label}: each expect needs source and heading")
-    return errors
-
-
-def title_matches(title: str, heading: str) -> bool:
-    t, h = title.lower().strip(), heading.lower().strip()
-    return t == h or t.endswith(" > " + h)
-
-
-def chunk_matches(chunk: dict, expect: dict) -> bool:
-    meta = chunk.get("metadata", {})
-    if meta.get("source") != expect["source"]:
-        return False
-    if not title_matches(meta.get("section", ""), expect["heading"]):
-        return False
-    text = chunk.get("text", "").lower()
-    return all(w.lower() in text for w in expect.get("contains", []))
-
-
-def check_labels(questions: list[dict], records: list[dict]) -> list[str]:
-    """Every 'expect' must match a real chunk in the index, or the label is a typo."""
-    errors = []
-    for q in questions:
-        for e in q.get("expect") or []:
-            ok = any(
-                r.get("source") == e["source"]
-                and title_matches(r.get("title", ""), e["heading"])
-                and all(w.lower() in r.get("content", "").lower() for w in e.get("contains", []))
-                for r in records
-            )
-            if not ok:
-                errors.append(f"{q['id']}: no chunk matches {e['source']} / '{e['heading']}'")
-    return errors
-
-
-# ---------------------------------------------------------------------------
 # Scoring (pure functions, tested without the model)
 # ---------------------------------------------------------------------------
-
-
-def find_hit(chunks: list[dict], expect: list[dict]) -> tuple[int, dict] | None:
-    """First chunk (1-based rank) that matches any acceptable evidence."""
-    for rank, chunk in enumerate(chunks, start=1):
-        if any(chunk_matches(chunk, e) for e in expect):
-            return rank, chunk
-    return None
 
 
 def top_score(chunks: list[dict]) -> float:

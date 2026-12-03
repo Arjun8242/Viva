@@ -60,7 +60,6 @@ def build_prompt(state: dict, tools_offered: bool = False) -> str:
         conversations.append("No excerpt matched this message. Do not state any fact about Arjun unless a tool result below gives it.")
     if calls and not tools_offered:  # the results themselves go to the model as tool messages (rag/llm.py)
         conversations.append("You have used all tool calls for this turn. Answer from the tool results.")
-    #for model to know the context of the conveerstation, we give offered_slots and visitor_timezone
     if state.get("offered_slots"):
         offered = "\n".join(f"{s['slot_id']} = {s['label']}" for s in state["offered_slots"])
         conversations.append("Times you offered the visitor (pass the slot_id to startBooking when they pick one):\n" + offered)

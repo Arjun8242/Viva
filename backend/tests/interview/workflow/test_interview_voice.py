@@ -1,4 +1,4 @@
-"""Interview mode over the WebSocket (C1): start_interview switches the connection to the interview graph,
+"""Interview mode over the WebSocket: start_interview switches the connection to the interview graph,
 its hold times, its VAD silence and the persona's voice. Fake WebSocket, STT, TTS and models, as in
 test_voice_conversation.py, whose harness this reuses."""
 

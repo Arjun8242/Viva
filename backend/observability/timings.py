@@ -56,7 +56,7 @@ def turn_records(records: list[dict]) -> list[dict]:
 def report(records: list[dict]) -> str:
     lines = [f"{len(records)} turns" + (f" (fewer than {MIN_TURNS}: p95 is not reliable yet)" if len(records) < MIN_TURNS else "")]
     lines.append(f"{'stage':<30} {'n':>5} {'p50':>8} {'p95':>8}")
-    for field in FIELDS + TOKEN_FIELDS:  # ms per stage, then tokens per turn
+    for field in FIELDS + TOKEN_FIELDS:
         values = sorted(r[field] for r in records if r.get(field) is not None)
         if not values:
             lines.append(f"{field:<30} {0:>5} {'-':>8} {'-':>8}")

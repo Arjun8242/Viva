@@ -128,7 +128,6 @@
     };
 
     ws.onmessage = (ev) => {
-      // Binary = MP3 audio frame [u32LE sentenceId][mp3 bytes]
       if (ev.data instanceof ArrayBuffer) {
         // a late frame of a cut-off answer is dropped and must not flip the character to speaking
         if (appendChunk(ev.data) && status === 'thinking') status = 'speaking';
@@ -197,12 +196,10 @@
         case 'done':
           doneTurn = msg.turnId;
           signalDone();
-          // Only return to listening if the mic is still on.
-          status = micActive ? 'listening' : 'idle';
+          if (status !== 'speaking') status = micActive ? 'listening' : 'idle';
           break;
 
         case 'interrupted':
-          // Server superseded current turn due to barge-in
           if (msg.turnId > cancelledTurn) cancelledTurn = msg.turnId;
           // Tell the server which sentence was playing, so it keeps only what the visitor heard.
           ws?.send(JSON.stringify({ type: 'playback_progress', turnId: msg.turnId, lastSentenceId: currentSentenceId() }));
@@ -258,6 +255,7 @@
       if (doneTurn && ws?.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({ type: 'playback_ended', turnId: doneTurn }));
       }
+      if (status === 'speaking') status = micActive ? 'listening' : 'idle';
     });
     connectWS();
   });
@@ -325,7 +323,7 @@
           <button class="cta" onclick={endInterview}>end &amp; get my feedback ✦</button>
           <p class="cta-note">feedback on every answer, not a vibe check</p>
         {:else if mode === 'recruiter'}
-          <p class="cta-note">say "book a call" to meet Arjun · 15-min screening or 30-min technical</p>
+          <p class="cta-note">say "book a call" to meet Arjun · 30-min Screening</p>
         {/if}
       </section>
     </main>

@@ -1,4 +1,4 @@
-"""Argument schemas for the read-only tools, and the structured tool error.
+"""Argument schemas for the agent tools, and the structured tool error.
 
 The registry validates the model's arguments against these models, and the
 function declarations sent to the LLM are generated from them, so the schema the

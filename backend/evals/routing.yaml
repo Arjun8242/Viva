@@ -1,4 +1,4 @@
-# Routing (S9): does the agent call the right tool with the right arguments, or none when none fits?
+# Routing: does the agent call the right tool with the right arguments, or none when none fits?
 # Run: python -m backend.evals.run_questions --suite routing [--runs 3] [--only <id>]
 # Checked by code only. Each case is one question in a fresh session.
 #

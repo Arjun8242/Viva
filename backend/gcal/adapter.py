@@ -1,7 +1,7 @@
-"""adapter.py: the four calendar calls booking needs (S13).
+"""adapter.py: the four calendar calls booking needs 
 
 Sync on purpose: tool handlers already run in a worker thread (tools/registry.py),
-and the booking flow can use asyncio.to_thread. All datetimes are timezone-aware UTC.
+and the booking flow can use asyncio.to_thread. All datetimes are timezone-aware.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ class Interval:
 
 @dataclass(frozen=True)
 class Event:
-    id: str  # uuid4().hex;
+    id: str
     start: datetime
     end: datetime
     summary: str

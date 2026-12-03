@@ -1,10 +1,10 @@
-"""booking_gate node: apply one click on a booking card (S14). Code only, no LLM.
+"""booking_gate node: apply one click on a booking card. Code only, no LLM.
 
 Clicks reach the graph as state["ui_action"] = {"action": ..., "payload": {...}}, and ingest routes
 them here. The booking is read from SQLite on every click, never from graph state. Every reply is a
-fixed template, so the model can never be the one saying a meeting is booked. Confirm and
-confirm_cancel only change the status and emit a booking_execute event: the calendar call runs
-outside the turn (S15), so a cut-in cannot lose its result.
+fixed template, so the model can never be the one saying a meeting is booked. Confirm moves the
+status to executing and emits a booking_execute event; confirm_cancel emits the delete event while
+keeping awaiting_cancel_confirmation until the calendar call succeeds outside the turn.
 
 Actions: select_slot {slot_id}, submit_details {booking_id, name, email, title?}, confirm {booking_id},
 cancel {booking_id} (before confirm), confirm_cancel {booking_id}, keep_booking {booking_id}.

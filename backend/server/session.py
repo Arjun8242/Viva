@@ -12,7 +12,6 @@ class Conversation:
         self.agent_speaking: bool = False  # audio was sent and the browser has not said it finished playing
         self.speech_ended_at: float | None = None
         self.current: asyncio.Task | None = None
-        # Stores the currently running assistant-turn task.
         self.sentences: list[tuple[int, str]] = []  # (sentence id, text) Stores sentences queued or spoken during the current turn
         self.cut_off_sentences: list[tuple[int, str]] = []  # copy of the above, taken at the interrupt
         self.waiting_for_report: int | None = None  # turn id whose playback report has not arrived

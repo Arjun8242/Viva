@@ -1,4 +1,4 @@
-"""checkAvailability: up to 3 bookable slots in the visitor's timezone, as one slots card (S13).
+"""checkAvailability: up to 3 bookable slots in the visitor's timezone, as one slots card.
 
 Google's busy times become slots in booking/availability.py. Nothing is booked or reserved here.
 The visitor's timezone comes from ctx (the session), never from the model.
@@ -70,7 +70,7 @@ def check_availability(args: Args, ctx: dict, cal, sched, clock=lambda: datetime
     local = lambda slot: slot.start.astimezone(ZoneInfo(zone))
     days = [s for s in slots if (first is None or local(s).date() >= first) and (last is None or local(s).date() <= last)]
     slots = [s for s in days if (earliest is None or local(s).time() >= earliest) and (latest is None or local(s).time() <= latest)]
-    closest = not slots and earliest is not None and earliest == latest  # an exact time that is taken or off the 30-minute grid
+    closest = not slots and earliest is not None and earliest == latest  # an exact time that is taken or off the slot grid
     if closest:
         want = earliest.hour * 60 + earliest.minute
         slots = sorted(days, key=lambda s: (local(s).date(), abs(local(s).hour * 60 + local(s).minute - want)))

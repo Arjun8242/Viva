@@ -1,20 +1,12 @@
 """turn_taking.py: decides when the speaker has finished their turn.
-
-Silero VAD (pipeline/vad.py) says "you stopped making sound"; this decides "you stopped making your point".
-After each final transcript it waits a hold time, longer
-when the words sound unfinished or the speaker asked for time, and any new speech cancels the
+After each final transcript it waits a hold time, longer when the words sound unfinished or the speaker asked for time, and any new speech cancels the
 wait. Finals are merged into one turn until the hold expires.
 
 Rules a reader would not guess:
 - A short acknowledgement ("okay", "mm") while the agent is answering is dropped, never a turn.
-  If a barge-in had fired, the agent would no longer be answering, so no extra flag is needed.
+  If a barge-in had fired, the agent would no longer be answering.
 - Speech that starts within reopen_ms of a commit, before any agent audio has played, re-opens
   the turn: the connection cancels the launched turn and the old text is merged with the new.
-- Every timer is cancelled before a new one is set and when speech starts, so a stale callback
-  never runs (a cancelled asyncio handle is skipped even if it was already due).
-
-Timers go through a clock object (LoopClock by default: the running loop's call_later), so tests
-can pass their own and move time by hand. Handles are cancelled in dispose(), as in barge_in.py.
 """
 
 from __future__ import annotations
@@ -49,22 +41,21 @@ DONE_PHRASES = ("that's it", "that is it", "i'm done", "i am done", "that's all"
 
 @dataclass(frozen=True)
 class TurnPolicy:
-    """Hold times per mode. Starting hypotheses from the plan (§6.1), to be tuned after measuring."""
+    """TurnPolicy is a set of timing rules that tells TurnTaker how long to wait in different situations."""
 
-    base_hold_ms: float  # after a final that looks complete
-    long_hold_ms: float  # after a final ending in a filler or conjunction
+    base_hold_ms: float  # wait after a transcript that sounds complete
+    long_hold_ms: float  # wait longer if it sounds unfinished
     think_hold_ms: float  # after "let me think"
     reopen_ms: float  # speech this soon after a commit re-opens the turn
     nudge_ms: tuple[float, ...] = ()  # silence after the agent's question before each nudge
 
 
 RECRUITER_POLICY = TurnPolicy(base_hold_ms=300, long_hold_ms=800, think_hold_ms=800, reopen_ms=800)
-INTERVIEW_POLICY = TurnPolicy(base_hold_ms=1200, long_hold_ms=2500, think_hold_ms=20000, reopen_ms=1500,
-                              nudge_ms=(15000, 45000))
+INTERVIEW_POLICY = TurnPolicy(base_hold_ms=1200, long_hold_ms=2500, think_hold_ms=20000, reopen_ms=1500, nudge_ms=(15000, 45000))
 
 
 def normalize(text: str) -> str:
-    """Lowercase words with punctuation removed, apostrophes kept: "Okay." -> "okay"."""
+    """normalise into lowercase "Okay." -> "okay"."""
     return " ".join(re.sub(r"[^a-z0-9' ]+", " ", text.lower().replace("-", " ")).split())
 
 
@@ -94,13 +85,9 @@ def remove_think_request(text: str) -> str:
 class TimerHandle(Protocol):
     def cancel(self) -> None: ...
 
-
 class Clock(Protocol):
-    """Where TurnTaker gets time from. Seconds, like the event loop."""
-
     def now(self) -> float: ...
     def call_later(self, delay_s: float, callback: Callable[..., None], *args: Any) -> TimerHandle: ...
-
 
 class LoopClock:
     """The running event loop's time and timers."""
@@ -113,12 +100,12 @@ class LoopClock:
 
 
 class TurnTaker:
-    """One per connection. The connection forwards STT events; commit(text) is called once per turn.
+    """One per connection. This connection forwards STT events; commit(text) is called once per turn.
 
     is_answering: the agent has a turn running or its audio is still playing.
-    reopen_turn: cancel the just-launched turn if no agent audio played yet; True if it did.
-    on_state: 'speaking', 'holding', 'thinking' or 'idle' when the state changes (for the browser indicator).
-    on_nudge: called with 0, 1, ... when the speaker stays silent after the agent's question.
+    reopen_turn: cancel the just-launched turn if no agent audio played yet; returns True if reopened.
+    on_state: 'speaking', 'holding', 'thinking' or 'idle'
+    on_nudge: callback invoked with the nudge index (0, 1, ...) after silence.
     """
 
     def __init__(
@@ -161,14 +148,16 @@ class TurnTaker:
         self._set_state("speaking")
 
     def on_partial(self, text: str) -> None:
-        """Still talking: push a running hold back, never cancel it (a late partial must not strand the turn)."""
+        """Reset the active hold timer while the speaker is still talking."""
         if text.strip() and self._timer is not None:
             self._schedule(self._hold_for(self._last_final))
 
     def on_speech_end(self) -> None:
-        """A cough or noise cancelled the hold and no final followed: restart it so the turn still commits."""
+        """The speaker stopped making sound. If a turn is open, hold for the last final; if not, go idle."""
         if self._last_final and self.state == "speaking":  # a turn is open, even if it is only "let me think"
             self._schedule(self._hold_for(self._last_final))
+        elif self.state == "speaking":
+            self._set_state("idle")
 
     def on_final(self, text: str) -> bool:
         """Add a final transcript to the turn. False if it was dropped as an acknowledgement."""
@@ -189,7 +178,7 @@ class TurnTaker:
     # --- agent events ---------------------------------------------------------
 
     def on_question_finished(self) -> None:
-        """The agent's audio finished playing: start the silence clock for nudges."""
+        """The agent finished speaking, start the timer for nudge"""
         self._cancel_nudges()
         for index, delay_ms in enumerate(self.policy.nudge_ms):
             handle = self._clock.call_later(delay_ms / 1000, self._fire_nudge, index)

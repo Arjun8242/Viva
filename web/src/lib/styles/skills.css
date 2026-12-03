@@ -1,4 +1,4 @@
-/* Skills cards (SkillsCard.svelte, SkillCard.svelte), from the viva-cards.html design.
+/* Skills cards (SkillsCard.svelte, SkillCard.svelte).
    Shares .card and .card-slot with cards.css. Class names are prefixed because these rules are global. */
 
 .skills-card__top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 3px solid var(--color-ink); background: var(--color-lilac); }

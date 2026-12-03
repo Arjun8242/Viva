@@ -1,4 +1,4 @@
-"""The resume and JD before any LLM call (v2 design, W6 and contact stripping): bad files are rejected,
+"""The resume and JD before any LLM call: bad files are rejected,
 contact details never reach a prompt, and long inputs are cut."""
 
 from __future__ import annotations

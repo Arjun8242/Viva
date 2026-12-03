@@ -1,4 +1,4 @@
-"""S4: build the searchable knowledge-base index.
+"""Build the searchable knowledge-base index.
 
 Run from the repository root:
     python -m backend.kb.ingest knowledge_base --out data/kb_index.json
@@ -569,7 +569,6 @@ def build_index(
         for chunk, vector in zip(chunks, vectors)
     ]
 
-    # Validation and embedding complete before the output is opened.
     write_index(out, records)
 
     return {

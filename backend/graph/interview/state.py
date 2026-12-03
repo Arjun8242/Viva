@@ -47,7 +47,7 @@ class InterviewState(TypedDict, total=False):
     level: int  # rung of the current topic's follow-up ladder, 1 up to its max_level (prompt.py LADDERS)
     followups_used: int  # follow-up questions asked on the current topic; its seed question is not one
     started_at: float  # clock time of the first turn, for the time cap
-    finished: bool  # the closing line was spoken; every later turn gets it again
+    finished: bool  # the closing line was spoken; every later non-nudge turn repeats it
     answers: list[Answer]  # every answer so far, recorded only when its turn completes
     last_question: str  # the interviewer's last spoken turn, replayed on "repeat that" without the LLM
     intent: str  # this turn: answer, repeat, hint, rephrase, skip, end, "start" for the opening, or "nudge"; an answer becomes hint when the model labels it hint_request

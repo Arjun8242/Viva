@@ -1,7 +1,4 @@
-"""tts.py: Stream text-to-speech audio from Sarvam AI.
-
-Corresponds to src/providers/tts.ts.
-"""
+"""tts.py: Stream text-to-speech audio from Sarvam AI."""
 
 import asyncio
 from collections.abc import Awaitable, Callable
@@ -36,7 +33,6 @@ def create_tts_client() -> httpx.AsyncClient:
 
 
 async def warm_tts(client: httpx.AsyncClient):
-    """Warm the TTS client with a test request."""
     async def _discard(_: bytes) -> None:
         pass
 

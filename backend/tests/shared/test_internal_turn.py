@@ -1,4 +1,4 @@
-"""POST /internal/turn: the key check, request validation per mode, and an interview played in text (B8).
+"""POST /internal/turn: the key check, request validation per mode, and an interview played in text.
 
 A small app with only this router and scripted graphs: no lifespan, no Groq, no network.
 """
