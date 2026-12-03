@@ -13,7 +13,7 @@ import re
 import time
 from pathlib import Path
 
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 
 MODEL = "BAAI/bge-small-en-v1.5"
 QUERY_PREFIX = (
@@ -28,7 +28,7 @@ MIN_SCORE = (
     _env_min if 0 < _env_min < 1 else DEFAULT_MIN_SCORE
 )
 
-_model: SentenceTransformer | None = None
+_model: TextEmbedding | None = None
 _items: list[dict] = []
 _query_cache: dict[str, list[float]] = {}
 
@@ -77,7 +77,7 @@ def _embed_sync(text: str) -> list[float]:
     if _model is None:
         raise RuntimeError("Retriever model is not initialized")
 
-    vector = _model.encode(text, normalize_embeddings=True)
+    vector = next(iter(_model.embed([text])))
     return _validate_vector(vector.tolist(), -1)
 
 
@@ -179,7 +179,7 @@ async def init_retriever(
                 "KB index has missing or inconsistent kb_version values"
             )
 
-    _model = await asyncio.to_thread(SentenceTransformer, MODEL)
+    _model = await asyncio.to_thread(TextEmbedding, MODEL, threads=1)
 
     if uses_stored_vectors:
         vectors = [
@@ -196,9 +196,7 @@ async def init_retriever(
 
         if texts:
             matrix = await asyncio.to_thread(
-                _model.encode,
-                texts,
-                normalize_embeddings=True,
+                lambda: list(_model.embed(texts, batch_size=32)),
             )
             vectors = [
                 _validate_vector(row.tolist(), index)

@@ -455,14 +455,10 @@ def default_embedder(texts: list[str]) -> list[list[float]]:
         return []
 
     if _embedding_model is None:
-        from sentence_transformers import SentenceTransformer
-        _embedding_model = SentenceTransformer(EMBEDDING_MODEL)
+        from fastembed import TextEmbedding
+        _embedding_model = TextEmbedding(EMBEDDING_MODEL, threads=1)
 
-    vectors = _embedding_model.encode(
-        texts,
-        normalize_embeddings=True,
-        batch_size=32,
-    )
+    vectors = _embedding_model.embed(texts, batch_size=32)
 
     return [
         [round(float(value), 6) for value in vector]

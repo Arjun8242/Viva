@@ -70,7 +70,7 @@ START -> ingest -> steer --> interviewer (one Groq call) -> advance --> response
 | Agent | LangGraph, in-memory checkpointer |
 | LLM | Groq, `openai/gpt-oss-120b` |
 | Speech | Sarvam STT and TTS |
-| Retrieval | sentence-transformers, bge-small, vectors stored in `data/kb_index.json` |
+| Retrieval | fastembed (ONNX), bge-small, vectors stored in `data/kb_index.json` |
 | Calendar | Google Calendar API over httpx; an in-memory fake for tests and evals |
 | Storage | SQLite for bookings, a JSON-lines turn log for timings |
 
