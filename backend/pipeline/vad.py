@@ -26,7 +26,7 @@ from backend.config import VAD_MIN_SPEECH_MS, VAD_PREROLL_MS, VAD_SILENCE_MS, VA
 SAMPLE_RATE = 16000
 FRAME_SAMPLES = 512  # the frame size Silero takes at 16 kHz
 FRAME_BYTES = FRAME_SAMPLES * 2  # int16 PCM
-FRAME_MS = FRAME_SAMPLES * 1000 / SAMPLE_RATE  # 32 ms
+FRAME_MS = FRAME_SAMPLES * 1000 / SAMPLE_RATE
 
 
 def frames_for(ms: float) -> int:

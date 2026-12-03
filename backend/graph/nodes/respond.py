@@ -8,7 +8,7 @@ from .agent import ERROR_REPLY
 async def respond_node(state: dict) -> dict:
     text = (state.get("final_text") or "").strip()
     errors = list(state.get("errors", []))
-    if not text:  # the model returned nothing
+    if not text:
         text = ERROR_REPLY
         errors.append("agent: empty reply")
     return {

@@ -1,10 +1,10 @@
-"""execute.py: the calendar call after the visitor confirms (S15).
+"""execute.py: the calendar call after the visitor confirms 
 
 The gate only moves a booking to `executing` (or asks about a cancel) and hands off
 {booking_id, kind}. This file makes the call, outside the turn, so a cut-in cannot lose it:
 
-    create: read the event by its id; if absent, re-check the slot, create it, retry once if the
-            outcome is unknown, read it back; only then mark the booking confirmed.
+    create: read the event by its id; if absent, re-check the slot, create it, retry once on
+            CalendarError if it is still absent, read it back; only then mark the booking confirmed.
     delete: delete the event (already gone counts as deleted), then mark the booking cancelled.
 
 The result is a booking_update for the browser: status, a card, and a fixed template line. The
@@ -50,7 +50,7 @@ def _create(store, cal, sched, booking: dict, clock) -> str:
             if not _still_bookable(cal, sched, booking, start, clock):
                 store.move(event.id, "create_failed")
                 return "slot_taken"
-            for attempt in (1, 2):  # a timeout means the outcome is unknown: look before trying again
+            for attempt in (1, 2):  # if create raises CalendarError, verify whether Google saved it before retrying
                 try:
                     cal.create_event(event)
                     break

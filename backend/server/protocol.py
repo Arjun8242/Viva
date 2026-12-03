@@ -4,7 +4,6 @@ from typing import Any
 from fastapi import WebSocketDisconnect
 from fastapi.websockets import WebSocketState
 
-# this is function factory: create_send(ws) returns a send() function that sends messages to the given WebSocket.
 def create_send(ws: Any, turn_id: int | None = None):
     """With a turn_id, every JSON message carries turnId; binary audio frames don't.
 
@@ -19,7 +18,6 @@ def create_send(ws: Any, turn_id: int | None = None):
             if isinstance(message_type, (bytes, bytearray)):
                 await ws.send_bytes(message_type)
             else:
-                # JSON frame: { "type": ..., ...payload }
                 msg = {"type": message_type, **(payload or {})}
 
                 if turn_id is not None:

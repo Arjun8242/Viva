@@ -1,4 +1,4 @@
-"""The analysis call and the plan built from it (v2 design, "Analysis call and plan schema"):
+"""The analysis call and the plan built from it:
 claims are kept only when their quote is in the resume, the call is retried once, and code builds one
 grounded topic per stage. A scripted model, no network."""
 
@@ -45,7 +45,7 @@ def test_an_invalid_reply_gets_one_more_try_and_two_give_no_analysis():
     assert analysis is None
 
 
-# --- claim verification (W1) --------------------------------------------------------------------
+# --- claim verification --------------------------------------------------------------------
 
 def test_every_kept_claim_is_quoted_from_the_resume_and_invented_ones_are_dropped():
     analysis, _ = run_analysis(model_reply())

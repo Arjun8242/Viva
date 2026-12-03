@@ -1,6 +1,6 @@
-"""S3: validate the knowledge files before anything is indexed.
+"""Validate the knowledge files before anything is indexed.
 
-S4 (ingest) calls validate() first and stops if it returns errors.
+ingest.py calls validate() first and stops if it returns errors.
 """
 
 from __future__ import annotations
@@ -156,7 +156,7 @@ class Calendar(Strict):
 
 
 class Meeting(Strict):
-    title: NonEmpty  # default;
+    title: NonEmpty
     duration_minutes: int = Field(gt=0)
     description: NonEmpty
 

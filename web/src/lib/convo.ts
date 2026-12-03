@@ -1,7 +1,7 @@
 /**
  * The conversation feed on the talk screen: what the visitor said and what the agent answered, in order.
  * The server streams an answer as many assistant_text pieces tagged with the turn's id; pieces of one turn
- * join into one message. An interrupted turn's answer is dropped, as the old page cleared it, because its
+ * join into one message. An interrupted turn's answer is dropped because its
  * text runs ahead of the audio the visitor actually heard.
  */
 

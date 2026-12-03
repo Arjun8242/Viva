@@ -1,4 +1,4 @@
-"""availability.py: turn Google's busy times into bookable slots (S13).
+"""availability.py: turn Google's busy times into bookable slots
 
 Pure: no clock, no calendar, no I/O. The rules come from scheduling.yaml (the Scheduling
 model in kb/validate.py). Every busy interval is extended by buffer_minutes after its end.

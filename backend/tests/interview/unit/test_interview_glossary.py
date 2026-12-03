@@ -1,4 +1,4 @@
-"""Mis-heard tech terms (v2 design, W4): code puts glossary terms back before any LLM sees the answer,
+"""Mis-heard tech terms: code puts glossary terms back before any LLM sees the answer,
 and never turns an ordinary word into a term."""
 
 from __future__ import annotations

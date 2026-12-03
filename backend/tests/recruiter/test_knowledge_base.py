@@ -1,4 +1,4 @@
-"""The knowledge base (S3, S9): the validator catches each authoring mistake on a tiny folder that breaks
+"""The knowledge base: the validator catches each authoring mistake on a tiny folder that breaks
 one rule at a time, and the real knowledge_base/ loads with every project answerable by the tools."""
 
 import asyncio

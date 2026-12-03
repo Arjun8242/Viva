@@ -40,7 +40,7 @@ from .search_projects import search_projects
 from .skills import get_skills
 from .start_booking import start_booking
 
-DEFAULT_TIMEOUT_S = 2.0  # the read-only tools are in-memory lookups
+DEFAULT_TIMEOUT_S = 2.0  # fast local lookups and SQLite session checks
 CALENDAR_TIMEOUT_S = 8.0  # a calendar tool makes a network call
 DESCRIPTIONS_PATH = Path(__file__).resolve().parents[1] / "prompts" / "tool_descriptions.yaml"
 

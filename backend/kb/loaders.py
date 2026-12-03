@@ -1,7 +1,4 @@
-"""Shared readers for the knowledge files.
-
-validate.py uses these now; ingest.py (S4) will reuse them.
-"""
+"""Shared readers for the knowledge files (used by validate.py and ingest.py)."""
 
 from __future__ import annotations
 

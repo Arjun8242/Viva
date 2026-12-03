@@ -69,5 +69,4 @@ SESSION_IDLE_TTL_S = 30 * 60
 MAX_SESSIONS = int(os.environ.get("MAX_SESSIONS", "10"))
 # Page origins allowed to call the HTTP API from another origin, comma separated (web VITE_API_URL); none by default.
 CORS_ORIGINS = [origin.strip() for origin in os.environ.get("CORS_ORIGINS", "").split(",") if origin.strip()]
-# The eval judge 
 GROQ_JUDGE_MODEL = os.environ.get("GROQ_JUDGE_MODEL", "llama-3.3-70b-versatile")

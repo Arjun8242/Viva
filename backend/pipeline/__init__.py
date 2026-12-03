@@ -1,4 +1,3 @@
-"""Pipeline package."""
 from .barge_in import BargeIn
 from .sentence import extract_next_sentence
 from .voice_turn import speak_sentence, voice_turn

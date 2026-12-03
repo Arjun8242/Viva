@@ -1,4 +1,3 @@
-"""RAG package."""
 from .retriever import init_retriever, retrieve
 
 __all__ = [

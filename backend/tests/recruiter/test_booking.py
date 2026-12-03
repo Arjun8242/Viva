@@ -1,4 +1,4 @@
-"""Booking a meeting (S13 to S15), from the free slots to an event existing exactly once.
+"""Booking a meeting, from the free slots to an event existing exactly once.
 
 Three sections: the slot rules, the checkAvailability tool the model calls, and the booking flow
 itself (card clicks through the real graph and gate, then the executor against the fake calendar).
@@ -189,7 +189,7 @@ def test_two_hand_offs_at_the_same_moment_make_one_event(flow):
 
 @pytest.mark.parametrize("failures,outcome,events,status", [
     ([("create_event", True)], "confirmed", 1, "confirmed"),  # Google created it but the reply timed out
-    ([("create_event", False)], "confirmed", 1, "confirmed"),  # one timeout before the create is retried once
+    ([("create_event", False)], "confirmed", 1, "confirmed"),  # one CalendarError before the create is retried once
     ([("create_event", False), ("create_event", False)], "calendar_failed", 0, "failed"),  # fails honestly
 ])
 def test_calendar_timeouts_never_double_book_or_claim_a_false_booking(flow, failures, outcome, events, status):

@@ -5,7 +5,7 @@
 
 import type { BookingOutcomeCard, SlotsCard } from './cards.ts';
 
-// The meeting length the booking form promises; the server's booking rules fix it at 30 minutes.
+// Default meeting length shown on the booking form; the summary card displays the server's duration_minutes.
 export const MEETING_MINUTES = 30;
 
 export type SlotLabel = { weekday: string; day: string; month: string; time: string; zone: string };

@@ -1,4 +1,4 @@
-"""A voice conversation over the WebSocket (S11, S12): scripted timelines through the real handle_connection,
+"""A voice conversation over the WebSocket: scripted timelines through the real handle_connection,
 including barge-in and the session_start a page refresh sends.
 
 Only the edges are fake: the WebSocket, speech-to-text, TTS and the model. Each test plays one
@@ -624,7 +624,7 @@ def test_the_billed_stt_seconds_get_their_own_line_that_the_report_skips(monkeyp
     assert turn_records([line, {"turn_id": 1}]) == [{"turn_id": 1}]
 
 
-# --- held speech meets other events (plan T16, T17) ---------------------------------------
+# --- held speech meets other events ---------------------------------------
 
 def test_disconnect_during_the_hold_starts_no_turn():  # T16
     model = GatedModel(["Fine."])

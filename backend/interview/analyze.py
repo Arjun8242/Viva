@@ -1,7 +1,7 @@
 """analyze.py: the one LLM call that reads a resume and job description, and the code that checks it.
 
-The model returns JSON (v2 design, "Analysis output"); pydantic validates it, and code then keeps only
-the claims it can find in the resume (W1). Plan assembly is in interview/plan.py.
+The model returns JSON; pydantic validates it, and code then keeps only
+the claims it can find in the resume. Plan assembly is in interview/plan.py.
 
 Rules a reader would not guess (the model proposes, code decides):
 - Every claim carries source_quote, a span copied from the resume. A claim whose quote is not in the

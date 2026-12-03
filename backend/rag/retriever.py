@@ -1,4 +1,4 @@
-"""Embedding-based retrieval for the LangGraph voice-agent branch.
+"""Embedding-based retrieval.
 
 Loads precomputed document vectors from data/kb_index.json.
 """
@@ -74,7 +74,6 @@ def _validate_vector(vector: object, index: int) -> list[float]:
 
 
 def _embed_sync(text: str) -> list[float]:
-    """Embed one text using the loaded model."""
     if _model is None:
         raise RuntimeError("Retriever model is not initialized")
 
@@ -96,7 +95,6 @@ def _embed_query_sync(query: str) -> list[float]:
 
 
 def _find_chunks_file() -> Path:
-    """Find the knowledge base index file."""
     repo_root = Path(__file__).resolve().parents[2]
 
     candidates = [
@@ -150,7 +148,6 @@ async def init_retriever(
     path = Path(json_path) if json_path is not None else _find_chunks_file()
     started = time.perf_counter()
 
-    # Read the index before loading the embedding model.
     raw = json.loads(path.read_text(encoding="utf-8"))
     chunks = _validate_records(raw)
 
@@ -158,7 +155,6 @@ async def init_retriever(
         "vec" in chunk for chunk in chunks
     )
 
-    # A stored-vector index must identify the model and dimensions.
     if uses_stored_vectors:
         models = {chunk.get("embedding_model") for chunk in chunks}
         dimensions = {chunk.get("dim") for chunk in chunks}
@@ -227,7 +223,6 @@ async def init_retriever(
         for chunk, vector in zip(chunks, vectors)
     ]
 
-    # Avoid retaining cached query vectors across reinitialization.
     _query_cache.clear()
     await asyncio.to_thread(_embed_query_sync, "warm up")
 

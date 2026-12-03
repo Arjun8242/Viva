@@ -1,4 +1,4 @@
-/* Booking cards (components/booking/*.svelte), from the viva-booking.html design.
+/* Booking cards (components/booking/*.svelte).
    Shares .card and .card-slot with cards.css. Class names are prefixed because these rules are global. */
 
 .booking-header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 3px solid var(--color-ink); background: var(--color-sky); }

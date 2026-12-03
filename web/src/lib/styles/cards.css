@@ -1,4 +1,4 @@
-/* Transcript cards (ProjectCard.svelte, LinkCard.svelte), from docs design viva-cards.html.
+/* Transcript cards (ProjectCard.svelte, LinkCard.svelte).
    Colours come from the @theme tokens in app.css. Class names are prefixed because these rules are global. */
 
 .card-slot { margin-left: 44px; max-width: calc(100% - 44px); animation: card-drop .55s cubic-bezier(.3,1.6,.5,1); }

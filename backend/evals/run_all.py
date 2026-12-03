@@ -1,4 +1,4 @@
-"""S17: one command for every eval suite, with a report stored per git commit.
+"""One command for every eval suite, with a report stored per git commit.
 
     python -m backend.evals.run_all [--runs 3] [--suite routing booking ...]
 

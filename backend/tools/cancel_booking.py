@@ -1,4 +1,4 @@
-"""cancelBooking: cancel this session's booking (S14).
+"""cancelBooking: cancel this session's booking.
 
 Only the booking tied to this session is touched, found in SQLite by session_id (never from
 graph state or a model argument). A pending booking is just dropped: nothing is on the calendar.

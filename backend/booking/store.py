@@ -1,4 +1,4 @@
-"""store.py: the one SQLite table for booking, and the status changes it allows (S14).
+"""store.py: the one SQLite table for booking, and the status changes it allows
 
 Google is the calendar of record. This table only remembers which booking, and which Google
 event (the same uuid4().hex id), belong to which session, and where each booking is in the flow.

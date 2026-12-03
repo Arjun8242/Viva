@@ -338,7 +338,7 @@ def test_no_nudge_for_a_strict_persona_or_after_the_end():
 
 # --- a hint request the phrase rules miss: the model labels it, code decides ---------------
 
-REWORDED_HINT = "I want you to give some level of hint now"  # live test 1.8: no fixed phrase matches it
+REWORDED_HINT = "I want you to give some level of hint now"  # no fixed phrase matches it
 LEAKED_HINT = "Think about the advisory lock."  # what a model might write after the label anyway
 
 

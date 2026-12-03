@@ -1,11 +1,10 @@
 """personas.py: how the interviewer behaves, as data, plus the fixed lines it speaks without the LLM.
 
-A persona differs in behaviour rules, not adjectives (v2 design, "Turn handling and pacing rules"):
+A persona differs in behaviour rules, not adjectives:
 which follow-up decisions it may take, whether it gives hints, what it says when the candidate goes
 quiet, and which TTS voice speaks. How many questions a topic gets is the topic's budget
-(interview/plan.py), the same for every persona. Two personas: "neutral"
-(the default) and "strict", which merges the earlier strict and challenging personas. Adding another
-is a new entry in PERSONAS; the graph and the connection read only these fields.
+(interview/plan.py), the same for every persona. Two personas: "neutral" (the default) and "strict".
+Adding another is a new entry in PERSONAS; the graph and the connection read only these fields.
 
 Fixed lines (opening, intro, bridges, nudges, closing) never go through the LLM: they cost no tokens and can never say
 anything odd. Keep each to one or two short sentences, since every character is paid TTS.
@@ -40,7 +39,7 @@ class Persona:
     prompt_fragment: str  # added to the interviewer prompt: tone and follow-up style
     allowed_decisions: tuple[Decision, ...]  # what the model may choose after an answer
     challenge_from_level: int  # "challenge" is allowed from this difficulty level (1-3) on
-    gives_hints: bool  # False: a hint request gets "let's move on" instead
+    gives_hints: bool  # False: a hint request speaks HINT_DECLINED instead
     nudges: tuple[str, ...]  # spoken in order after silence; () turns nudges off
     voice: str  # Sarvam bulbul:v3 speaker; same price per character for every voice
 
@@ -59,8 +58,8 @@ NEUTRAL = Persona(
         "Take your time. Say hint if you'd like one.",
         "Would you like to move on to the next question?",
     ),
-    # Sapwa, the gentle master ji: a lighter male voice. The recruiter keeps TTS_SPEAKER.
-    voice="aditya",  # shortcut: Sarvam's docs give no gender or timbre for v3 voices; confirm by listening in the Sarvam playground
+    # Sapwa: lighter male voice. The recruiter keeps TTS_SPEAKER.
+    voice="aditya",
 )
 
 STRICT = Persona(
@@ -75,7 +74,7 @@ STRICT = Persona(
     challenge_from_level=1,
     gives_hints=False,
     nudges=(),  # silence is the candidate's to use
-    voice="shubh",  # Sheru Bhai, the boss: the deeper male voice. Sarvam labels Shubh male; depth not documented, confirm by listening
+    voice="shubh",  # Sheru Bhai: deeper male voice
 )
 
 PERSONAS: dict[str, Persona] = {NEUTRAL.name: NEUTRAL, STRICT.name: STRICT}

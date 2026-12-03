@@ -47,7 +47,7 @@ def get_project_detail(args: GetProjectDetailArgs, kb: KbData) -> tuple[dict, li
     if heading is None:
         raise ToolError("unknown_section", f"{project.name} has no section '{args.section}'. Sections: {', '.join(sections)}.")
 
-    links = project.links.model_dump()  # repo, live, video (null when absent)
+    links = project.links.model_dump()
     result = {
         "project_id": project.id,
         "name": project.name,

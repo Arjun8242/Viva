@@ -1,6 +1,6 @@
 """Load the knowledge files the tools read, once at startup.
 
-Reuses the S3 schemas (kb.validate) and the S4 heading splitter (kb.ingest), so
+Reuses the schemas in kb.validate and the heading splitter in kb.ingest, so
 tools see exactly the data that ingest validated and indexed. A file that fails
 its schema stops startup instead of leaving a tool with partial data.
 """

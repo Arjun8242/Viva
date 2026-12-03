@@ -1,4 +1,4 @@
-"""google.py: the real calendar, Google Calendar API v3 over httpx (S15).
+"""google.py: the real calendar, Google Calendar API v3 over httpx.
 
 Auth is an OAuth refresh token for Arjun's own account, from .env: GOOGLE_CLIENT_ID,
 GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, GOOGLE_CALENDAR_ID. The access token is fetched on

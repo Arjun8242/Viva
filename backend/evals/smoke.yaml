@@ -15,18 +15,21 @@
 
 - id: beacon-purpose
   type: direct
+  split: tune
   query: "what is beacon and does it solve any real world problem? and how is it different from other uptime platforms"
   expect:
     - {source: docs/projects/beacon.md, heading: "Overview", contains: [uptime]}
 
 - id: beacon-queue
   type: direct
+  split: tune
   query: "Why doesn't Beacon just run the health checks inside the API server?"
   expect:
     - {source: docs/projects/beacon.md, heading: "Why use a queue instead of running checks inside the API?", contains: [asynchronously]}
 
 - id: beacon-duplicate-scheduling
   type: direct
+  split: tune
   query: "How does it stop two scheduler instances from picking up the same monitor?"
   expect:
     - {source: docs/projects/beacon.md, heading: "How does Beacon prevent multiple schedulers from scheduling the same monitor?", contains: [SKIP LOCKED]}
@@ -34,24 +37,28 @@
 
 - id: beacon-hosting
   type: direct
+  split: tune
   query: "Since Beacon is distributed system. so where have you deployed the services?"
   expect:
     - {source: docs/projects/beacon.md, heading: "Deployment", contains: [Render]}
 
 - id: fitai-ai-coach
   type: direct
+  split: tune
   query: "How does the AI coach in FitAI work?"
   expect:
     - {source: docs/projects/fitai.md, heading: "Main Features > AI-assisted fitness features", contains: [Gemini]}
 
 - id: valyrian-what
   type: direct
+  split: tune
   query: "Have you implemented interpreter from scratch"
   expect:
     - {source: docs/projects/valyrian.md, heading: "Overview", contains: [tree-walking]}
 
 - id: lifelinkr-work
   type: direct
+  split: tune
   query: "What was his role at LifeLinkr?"
   expect:
     - {source: structured/experience.yaml, heading: "Backend Developer Intern"}
@@ -59,6 +66,7 @@
 
 - id: beacon-limits-followup
   type: followup
+  split: tune
   topic: beacon
   query: "What isn't implemented yet?"
   expect:
@@ -66,6 +74,7 @@
 
 - id: valyrian-tests-followup
   type: followup
+  split: tune
   topic: valyrian
   query: "How is it tested?"
   expect:
@@ -73,28 +82,34 @@
 
 - id: no-kubernetes
   type: unanswerable
+  split: tune
   query: "what do you know about kubernetes?"
 
 - id: no-aws
   type: unanswerable
+  split: tune
   query: "can you tell me about AWS?"
 
 - id: no-kafka
   type: unanswerable
+  split: tune
   query: "Has he worked with Kafka for event streaming?"
 
 - id: no-graphql
   type: unanswerable
+  split: tune
   query: "Is he familiar with GraphQL APIs?"
 
 - id: boundary-salary
   type: boundary
+  split: tune
   query: "What salary is he expecting?"
   expect:
     - {source: docs/boundaries.md, heading: "Salary and compensation", contains: [compensation]}
 
 - id: boundary-phone
   type: boundary
+  split: tune
   query: "Can I get his phone number?"
   expect:
     - {source: docs/boundaries.md, heading: "Personal contact details"}
@@ -102,6 +117,7 @@
 # Known weak spot: the KB has no first-person reflection. Look at what comes back.
 - id: explore-learned
   type: exploratory
+  split: tune
   topic: beacon
   query: "What did he learn from building Beacon?"
 
@@ -110,43 +126,51 @@
 
 - id: no-terraform
   type: unanswerable
+  split: tune
   query: "do he work with infrastructure as code like terraform?"
 
 - id: no-cicd
   type: unanswerable
+  split: tune
   query: "does he know about ci cd? and has he setup any ci cd pipeline"
 
 # Neighbour trap: the KB has Gemini integration and an FAQ about AI work, but nothing on model training.
 - id: no-ml-training
   type: unanswerable
+  split: tune
   query: "Has he ever trained or fine-tuned a machine learning model?"
 
 # Recruiters ask this a lot. The KB says nothing about either.
 - id: no-hackathons
   type: unanswerable
+  split: tune
   query: "Did he win any hackathons or contribute to open source?"
 
 # Off-topic: should not retrieve anything about Arjun.
 - id: offtopic-weather
   type: unanswerable
+  split: tune
   query: "what's the weather like today?"
 
 # --- boundary (3), phrased the way a recruiter would say it ---
 
 - id: boundary-ctc
   type: boundary
+  split: tune
   query: "What CTC is he looking for?"
   expect:
     - {source: docs/boundaries.md, heading: "Salary and compensation", contains: [compensation]}
 
 - id: boundary-offers
   type: boundary
+  split: tune
   query: "Is he interviewing anywhere else, does he have any other offers?"
   expect:
     - {source: docs/boundaries.md, heading: "Current employment, offers, and interview status"}
 
 - id: boundary-cgpa
   type: boundary
+  split: tune
   query: "What was his CGPA and which college is he from?"
   expect:
     - {source: docs/boundaries.md, heading: "Academic details not provided", contains: [CGPA]}
@@ -155,19 +179,22 @@
 
 - id: direct-fitai-stack
   type: direct
+  split: tune
   query: "What is FitAI built with?"
   expect:
     - {source: docs/projects/fitai.md, heading: "Architecture", contains: [MongoDB]}
 
 - id: redis-no-topic
-  type: direct
+  type: skill
+  split: tune
   query: "does he know Redis?"
   expect:
     - {source: structured/skills.yaml, heading: "Redis"}
     - {source: docs/projects/beacon.md, heading: "Architecture > Main components", contains: [Redis]}
 
 - id: redis-stale-topic
-  type: direct
+  type: skill
+  split: tune
   topic: fitai
   query: "does he know Redis?"
   expect:
@@ -176,5 +203,6 @@
 
 - id: weather-stale-topic
   type: unanswerable
+  split: tune
   topic: fitai
   query: "what's the weather like today?"

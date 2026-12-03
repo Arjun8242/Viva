@@ -1,6 +1,6 @@
 /**
- * The characters of the viva! design (docs/viva-landing.html, docs/viva-design-blobs.html): Sapwa (the neutral
- * interviewer), Sheru Bhai (the strict one) and the rep (recruiter mode), drawn as SVG markup.
+ * The interviewer and recruiter characters: Sapwa (neutral interviewer), Sheru Bhai (strict interviewer),
+ * and the rep (recruiter mode), drawn as SVG markup.
  * Character.svelte animates them by class name: body, pupils, lids, smile, open, mo, tongue, ears, think.
  * The markup is fixed text from this file, never visitor input, so it is safe to render with {@html}.
  */

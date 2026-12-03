@@ -1,5 +1,4 @@
 <script lang="ts">
-  // The wordmark. The name is a placeholder from the design; change it here and in <title>s.
   let { size = 28 }: { size?: number } = $props();
 </script>
 

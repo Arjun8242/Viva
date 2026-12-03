@@ -1,4 +1,4 @@
-"""The Google Calendar adapter (S15) against a mocked transport. No network, no real calendar.
+"""The Google Calendar adapter against a mocked transport. No network, no real calendar.
 
 Each test checks a rule booking/execute.py depends on: what gets sent on create, and how
 Google's answers map to None / CalendarError.

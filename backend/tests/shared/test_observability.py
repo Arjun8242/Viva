@@ -1,4 +1,4 @@
-"""Observability (S16): the visitor's name, email and meeting title never reach LangSmith, and the
+"""Observability: the visitor's name, email and meeting title never reach LangSmith, and the
 turn-log report gives p50 and p95 per stage."""
 
 import json

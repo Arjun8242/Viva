@@ -84,21 +84,19 @@ function drain(): void {
       }
       sb.appendBuffer(chunk);
     } catch {
-      // SourceBuffer error
+      // ignore SourceBuffer error
     }
     draining = false;
     return;
   }
 
-  // If no chunks left for the current sentence, check if it's completely downloaded
   if (completedSentences.has(expectedSentenceId)) {
     sentenceChunks.delete(expectedSentenceId);
     expectedSentenceId++;
-    drain(); // trigger next sentence
+    drain();
     return;
   }
 
-  // End of stream if all sentences are done
   if (streamDone && sentenceChunks.size === 0 && ms && ms.readyState === 'open') {
     ms.endOfStream();
     streamDone = false;

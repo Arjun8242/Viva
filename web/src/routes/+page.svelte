@@ -5,7 +5,7 @@
   import Crew from '$lib/components/landing/Crew.svelte';
   import { reveal } from '$lib/reveal';
 
-  // The landing page (docs/viva-landing.html). Static text only; the voice app is at /app.
+  // Static landing page; the voice app is at /app.
   const MARQUEE = ['no script', 'real follow-ups', 'say "I" not "we"', 'pausing is allowed', 'numbers > adjectives',
     'feedback on every answer', "it's giving STAR method", 'deleted after'];
 

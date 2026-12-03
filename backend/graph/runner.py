@@ -1,6 +1,6 @@
 """runner.py: run one turn and expose its stream.
- 
-stream_turn() is what S11 will use to feed sentences to TTS.
+
+stream_turn() feeds sentences to TTS in pipeline/voice_turn.py.
 run_turn() is what /internal/turn and the evals use.
 The session id doubles as the checkpointer thread id, so history is per session.
 """

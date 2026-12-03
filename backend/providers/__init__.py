@@ -1,4 +1,3 @@
-"""Providers package."""
 from .stt import SttClient, SttHandlers, create_stt
 from .tts import stream_tts
 

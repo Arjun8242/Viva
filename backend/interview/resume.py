@@ -1,10 +1,9 @@
 """resume.py: the resume and job-description text an interview is planned from. No LLM.
 
-PDF -> text, the input checks that run before any LLM call, and contact stripping
-(v2 design, "Analysis call", steps 1-3).
+PDF -> text, the input checks that run before any LLM call, and contact stripping.
 
 Rules a reader would not guess:
-- A PDF with almost no text is rejected, not guessed at: it is a scan or an empty file (W6).
+- A PDF with almost no text is rejected, not guessed at: it is a scan or an empty file.
 - Contact details (emails, phones, links, postal addresses) are removed before the text reaches any
   prompt or log. Only the stripped text is kept, so claims are verified against it too.
 - A number counts as a phone only with 10 or more digits: "2019 - 2023" and "500000 users" stay.

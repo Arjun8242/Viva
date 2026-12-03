@@ -5,7 +5,7 @@ import time
 import uuid
 from collections.abc import Awaitable, Callable
 from typing import Any
-from zoneinfo import ZoneInfo, ZoneInfoNotFoundError   #zoneinfo provide concrete time zone support using the IANA Time Zone Database
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
 from fastapi import WebSocket, WebSocketDisconnect
@@ -91,14 +91,14 @@ async def handle_connection(ws: WebSocket, tts_client: httpx.AsyncClient, graph:
     last_final_at: float | None = None  # when that final arrived; the hold is measured from it
     speech_started_at: float | None = None  # when STT last heard the visitor start, for barge_in_ms
     turn_timings: dict | None = None  # the running spoken turn's log line (None for a click)
-    interviewing = False  # set once by start_interview; the connection never switches back
-    interview_ended = False  # set by the End button: no more nudges
+    interviewing = False  # set once by start_interview
+    interview_ended = False  # set by the End button
     nudge_turn = 0  # turn id of the last nudge: its audio ending must not restart the silence clock
     report_task: asyncio.Task | None = None  # the report, started once when the interview finishes
-    persona: Persona = NEUTRAL  # the interviewer's rules and voice, while interviewing
+    persona: Persona = NEUTRAL
     plans = interview_plans if interview_plans is not None else {}
     idle = idle_since if idle_since is not None else {}
-    listening = True  # False once an interview has finished: the STT socket is closed and stays closed
+    listening = True  # False once an interview has finished
     interrupt_event: asyncio.Event = asyncio.Event()
 
     # -------------------------------------------------------------------------
@@ -142,14 +142,11 @@ async def handle_connection(ws: WebSocket, tts_client: httpx.AsyncClient, graph:
             booking_tasks.add(task)
             task.add_done_callback(booking_tasks.discard)
 
-    # -------------------------------------------------------------------------
-    # Turn launcher — creates a fresh interrupt_event for each turn.
-    # -------------------------------------------------------------------------
     def launch_turn(text: str, ui_action: dict | None = None, nudge: int | None = None) -> None:
         nonlocal interrupt_event, turn_id, turn_timings
-        interrupt_event = asyncio.Event()   # fresh per turn
+        interrupt_event = asyncio.Event()  
         turn_id += 1
-        timings = None  # a click or a nudge has no speech to time, and must not skew the latency report
+        timings = None  # booking card clicks and nudges skip turn timings
         if ui_action is None and nudge is None:
             hold_ms = round((time.perf_counter() - last_final_at) * 1000, 1) if last_final_at else None
             timings = {"turn_id": turn_id, "mode": "interview" if interviewing else "recruiter",
@@ -347,7 +344,7 @@ async def handle_connection(ws: WebSocket, tts_client: httpx.AsyncClient, graph:
         def on_speech_start(self) -> None:
             nonlocal speech_started_at
             speech_started_at = time.perf_counter()
-            conv.speech_ended_at = None  # a new utterance: the old end time no longer applies
+            conv.speech_ended_at = None
             turn_taker.on_speech_start()  # first: a re-open cancels the turn, so barge-in has nothing to do
             barge_in.on_speech_start()
 
@@ -363,10 +360,10 @@ async def handle_connection(ws: WebSocket, tts_client: httpx.AsyncClient, graph:
         async def on_final(self, text: str) -> None:
             nonlocal held_stt_ms, last_final_at
             last_final_at = time.perf_counter()
-            ended = conv.speech_ended_at  # None if STT sent the final before its speech-end event
+            ended = conv.speech_ended_at  
             conv.speech_ended_at = None
             held_stt_ms = round((time.perf_counter() - ended) * 1000, 1) if ended else None
-            turn_taker.on_final(text)  # commit_turn runs once the speaker is done; an "okay" over the answer is dropped
+            turn_taker.on_final(text)
 
         async def on_error(self, message: str) -> None:
             await send("error", {"message": f"STT error: {message}"})
@@ -396,7 +393,7 @@ async def handle_connection(ws: WebSocket, tts_client: httpx.AsyncClient, graph:
                 on_client_message(msg["text"])
 
     except WebSocketDisconnect:
-        pass  # the visitor left; the finally block cleans up
+        pass
     except Exception as err:  # noqa: BLE001 - anything else ends this connection, logged, never silent
         print(f"[ws] {type(err).__name__}: {err}")
 

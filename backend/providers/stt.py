@@ -128,7 +128,6 @@ class SttClient:
             await ws.send(msg)
 
     async def _reader(self, ws) -> None:
-        """Read events from the WebSocket and dispatch to handlers."""
         async for raw in ws:
             try:
                 ev = json.loads(raw)
@@ -160,5 +159,4 @@ def _field(ev: dict, name: str):
 
 
 def create_stt(handlers: SttHandlers) -> SttClient:
-    """Return a ready-to-use SttClient bound to the given handlers."""
     return SttClient(handlers)

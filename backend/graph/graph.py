@@ -1,17 +1,18 @@
-"""builder.py: wire the S7 + S9 + S14 graph.
+"""graph.py: wire the recruiter LangGraph agent.
 
     START -> ingest -> retrieve -> agent -> response -> END
                |                     ^  |       ^
                |                     |  v       |   (agent asked for tools and tool_steps < cap)
                |                     tools      |
-               '--> booking_gate ---------------'   (a click on a booking card; no LLM)
+               |--> booking_gate ---------------'   (a click on a booking card; no LLM)
+               '--> response                        (a click when booking is disabled)
 
 Dependencies are passed in (see server/main.py for the real ones), so the graph
 can be tested with fakes and never imports the retriever or the LLM itself:
     retrieve_fn(query, top_k, topic) -> retrieval result dict
     generate_fn(prompt, system_instruction, tools, tool_calls) -> async iterator of text pieces and tool-call dicts
     aliases: spoken project name -> project id
-    registry: tools.registry.ToolRegistry, or None for the S8 graph without tools
+    registry: tools.registry.ToolRegistry, or None for a graph without tools
     gate: the booking_gate node (nodes/booking_gate.py), or None while booking is disabled
 """
 
@@ -27,7 +28,7 @@ from .state import TurnState
 
 
 def after_agent(state: dict) -> str:
-    """Design doc 4.3: tool calls and tool_steps < cap -> tools; otherwise -> response."""
+    """Route to tools while pending calls exist and tool_steps < cap, else to response."""
     if state.get("pending_tool_calls") and state.get("tool_steps", 0) < MAX_TOOL_STEPS:
         return "tools"
     return "response"
